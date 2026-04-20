@@ -25,11 +25,7 @@
     <main class="wrap">
       <section class="hero">
         <div>
-          <h1 class="title">A tiny museum of micro‑interactions.</h1>
-          <p class="subtitle">
-            Hover, click, and scroll to remix the page. Each room uses jQuery events to change CSS in real time—abstract,
-            a little weird, and intentionally playful.
-          </p>
+          <h1 class="title">signals</h1>
           <div class="chip-row" aria-label="Methods used">
             <span class="chip">hover</span>
             <span class="chip">click</span>
@@ -38,21 +34,18 @@
             <span class="chip">toggleClass</span>
             <span class="chip">scroll</span>
             <span class="chip">css</span>
-            <span class="chip">append / before</span>
+            <span class="chip">append</span>
+            <span class="chip">before</span>
           </div>
         </div>
 
         <div class="card card-pad">
-          <p class="hint">
-            Try this: hover the stage, then hit <strong>orbit</strong>. Click <strong>toggle aura</strong> to switch the orb’s
-            “mood.” Add sparks, or inject a banner above the hero.
-          </p>
           <div class="btn-row" style="margin-top: 14px;">
-            <button class="btn primary" id="btn-animate" type="button">orbit</button>
-            <button class="btn" id="btn-fade" type="button">fade</button>
-            <button class="btn" id="btn-toggleclass" type="button">toggle aura</button>
-            <button class="btn" id="btn-append" type="button">append spark</button>
-            <button class="btn danger" id="btn-before" type="button">before() banner</button>
+            <button class="btn primary" id="btn-animate" type="button">drift</button>
+            <button class="btn" id="btn-fade" type="button">veil</button>
+            <button class="btn" id="btn-toggleclass" type="button">shift</button>
+            <button class="btn" id="btn-append" type="button">+ spark</button>
+            <button class="btn danger" id="btn-before" type="button">+ sigil</button>
           </div>
         </div>
       </section>
@@ -60,16 +53,12 @@
       <section class="grid">
         <div class="card stage col-12" id="home-stage">
           <div class="stage-inner">
-            <p class="hint">
-              <strong>Stage:</strong> hover to tint the border; click the buttons above to animate/fade/toggle.
-            </p>
             <div class="orb" id="home-orb" aria-hidden="true"></div>
           </div>
         </div>
 
         <div class="tile col-6">
-          <h3>Fade room</h3>
-          <p>A frame that dissolves and reappears—caption swaps mid‑fade.</p>
+          <h3>fade</h3>
           <div class="mini">
             <span class="mini-pill">fadeIn / fadeOut</span>
             <span class="mini-pill">hover</span>
@@ -78,8 +67,7 @@
         </div>
 
         <div class="tile col-6">
-          <h3>Animate room</h3>
-          <p>Motion in steps, pulses, and an interval drift that keeps going.</p>
+          <h3>animate</h3>
           <div class="mini">
             <span class="mini-pill">animate</span>
             <span class="mini-pill">setInterval</span>
@@ -88,8 +76,7 @@
         </div>
 
         <div class="tile col-12">
-          <h3>Scroll room</h3>
-          <p>Scroll becomes a dial: hue rotates, messages change, and crumbs accumulate.</p>
+          <h3>scroll</h3>
           <div class="mini">
             <span class="mini-pill">scroll</span>
             <span class="mini-pill">css</span>
@@ -100,7 +87,7 @@
       </section>
 
       <footer class="footer">
-        Built for the “Click + Hover” exercise. Open the other pages from the nav to see different interactions.
+        click • hover • scroll
       </footer>
     </main>
 

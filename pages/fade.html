@@ -24,17 +24,13 @@
 
     <main class="wrap">
       <div class="headline-row">
-        <h2>Fade: vanishing frame</h2>
-        <p class="small">click, hover, fade, css, append, before</p>
+        <h2>fade</h2>
+        <p class="small">veil / swap / collect</p>
       </div>
 
       <section class="grid">
         <div class="card col-7" style="overflow:hidden;">
           <div class="card-pad">
-            <p class="hint" style="margin-bottom: 12px;">
-              Hover the frame for a subtle scale. Use the buttons to fade, swap caption, and drop notes into the page.
-            </p>
-
             <div
               id="fade-frame"
               class="card"
@@ -61,40 +57,27 @@
 
         <div class="card col-5">
           <div class="card-pad">
-            <p class="hint">
-              Buttons below map directly to jQuery: <code>fadeIn</code>, <code>fadeOut</code>, <code>hover</code>,
-              <code>css</code>, <code>append</code>, and <code>before</code>.
-            </p>
             <div class="btn-row">
-              <button class="btn primary" id="btn-fade-swap" type="button">fade + swap</button>
-              <button class="btn" id="btn-fade-out" type="button">fade out</button>
-              <button class="btn" id="btn-fade-in" type="button">fade in</button>
-              <button class="btn" id="btn-append-line" type="button">append note</button>
-              <button class="btn danger" id="btn-before-line" type="button">before() note</button>
+              <button class="btn primary" id="btn-fade-swap" type="button">swap</button>
+              <button class="btn" id="btn-fade-out" type="button">out</button>
+              <button class="btn" id="btn-fade-in" type="button">in</button>
+              <button class="btn" id="btn-append-line" type="button">+ note</button>
+              <button class="btn danger" id="btn-before-line" type="button">+ ghost</button>
             </div>
 
             <div style="height:14px"></div>
             <div class="tile">
-              <h3>Notes (generated)</h3>
-              <p>Click to accumulate tiny fragments.</p>
+              <h3>notes</h3>
               <div class="mini" id="fade-notes" aria-live="polite">
                 <span class="mini-pill">start</span>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="tile col-12">
-          <h3>Prompt</h3>
-          <p>
-            Make a “fade choreography” by clicking <strong>fade + swap</strong> a few times, then append notes until it feels
-            like a poem.
-          </p>
-        </div>
       </section>
 
       <footer class="footer">
-        Tip: scroll the page a bit to see the top progress bar (scroll meter).
+        keep clicking.
       </footer>
     </main>
 
