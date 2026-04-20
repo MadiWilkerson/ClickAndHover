@@ -3,92 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Click + Hover — Home</title>
+    <title>Ambient</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body data-page="home">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>ClickAndHover</span>
-        </a>
-        <nav class="nav" aria-label="Primary">
-          <a href="index.html">home</a>
-          <a href="pages/fade.html">fade</a>
-          <a href="pages/animate.html">animate</a>
-          <a href="pages/scroll.html">scroll</a>
-        </nav>
+  <body data-page="screen">
+    <main class="screen" id="screen" aria-label="Ambient screen">
+      <nav class="rail" aria-label="Index">
+        <a href="#" class="rail-link is-active" data-mode="1">01</a>
+        <a href="#" class="rail-link" data-mode="2">02</a>
+        <a href="#" class="rail-link" data-mode="3">03</a>
+        <a href="#" class="rail-link" data-mode="4">04</a>
+        <a href="#" class="rail-link" data-mode="5">05</a>
+      </nav>
+
+      <div class="ambient" id="ambient">
+        <div class="orb" id="home-orb" aria-hidden="true"></div>
       </div>
-    </header>
-
-    <main class="wrap">
-      <section class="hero">
-        <div>
-          <h1 class="title">signals</h1>
-          <div class="chip-row" aria-label="Methods used">
-            <span class="chip">hover</span>
-            <span class="chip">click</span>
-            <span class="chip">fade</span>
-            <span class="chip">animate</span>
-            <span class="chip">toggleClass</span>
-            <span class="chip">scroll</span>
-            <span class="chip">css</span>
-            <span class="chip">append</span>
-            <span class="chip">before</span>
-          </div>
-        </div>
-
-        <div class="card card-pad">
-          <div class="btn-row" style="margin-top: 14px;">
-            <button class="btn primary" id="btn-animate" type="button">drift</button>
-            <button class="btn" id="btn-fade" type="button">veil</button>
-            <button class="btn" id="btn-toggleclass" type="button">shift</button>
-            <button class="btn" id="btn-append" type="button">+ spark</button>
-            <button class="btn danger" id="btn-before" type="button">+ sigil</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="grid">
-        <div class="card stage col-12" id="home-stage">
-          <div class="stage-inner">
-            <div class="orb" id="home-orb" aria-hidden="true"></div>
-          </div>
-        </div>
-
-        <div class="tile col-6">
-          <h3>fade</h3>
-          <div class="mini">
-            <span class="mini-pill">fadeIn / fadeOut</span>
-            <span class="mini-pill">hover</span>
-            <span class="mini-pill">append</span>
-          </div>
-        </div>
-
-        <div class="tile col-6">
-          <h3>animate</h3>
-          <div class="mini">
-            <span class="mini-pill">animate</span>
-            <span class="mini-pill">setInterval</span>
-            <span class="mini-pill">css</span>
-          </div>
-        </div>
-
-        <div class="tile col-12">
-          <h3>scroll</h3>
-          <div class="mini">
-            <span class="mini-pill">scroll</span>
-            <span class="mini-pill">css</span>
-            <span class="mini-pill">append</span>
-            <span class="mini-pill">fade</span>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
-        click • hover • scroll
-      </footer>
     </main>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

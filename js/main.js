@@ -122,6 +122,84 @@ function homeInteractions() {
   mountScrollMeter(); // scroll usage on every page
 }
 
+function screenInteractions() {
+  const $screen = $("#screen");
+  const $ambient = $("#ambient");
+  const $orb = $("#home-orb");
+  let mode = 1;
+
+  function setMode(next) {
+    mode = next;
+    $(".rail-link").removeClass("is-active");
+    $(`.rail-link[data-mode="${mode}"]`).addClass("is-active");
+
+    const presets = {
+      1: { a: 260, b: 210, c: 320 },
+      2: { a: 40, b: 180, c: 290 },
+      3: { a: 310, b: 260, c: 120 },
+      4: { a: 190, b: 300, c: 40 },
+      5: { a: 120, b: 30, c: 210 },
+    };
+    const p = presets[mode] || presets[1];
+    $ambient.css("filter", `hue-rotate(${p.a}deg) saturate(1.15) contrast(1.05)`);
+    $("body").css(
+      "background",
+      `radial-gradient(1200px 900px at 15% 10%, hsla(${p.a},90%,62%,.34), transparent 60%),
+       radial-gradient(1100px 900px at 80% 30%, hsla(${p.b},90%,55%,.22), transparent 60%),
+       radial-gradient(800px 600px at 50% 95%, hsla(${p.c},90%,60%,.16), transparent 55%),
+       linear-gradient(180deg, var(--bg0), var(--bg1))`
+    ); // css
+  }
+
+  $(".rail-link").on("click", function (e) {
+    e.preventDefault();
+    setMode(Number($(this).data("mode")) || 1);
+  });
+
+  // click: animate orb + append sparks
+  $screen.on("click", function () {
+    const w = $screen.innerWidth() || window.innerWidth;
+    const h = $screen.innerHeight() || window.innerHeight;
+    const x = Math.max(12, Math.floor(rand(12, w - 120)));
+    const y = Math.max(12, Math.floor(rand(12, h - 120)));
+    $orb.stop(true).animate({ left: x, top: y }, 520); // animate
+    makeSpark($ambient);
+  });
+
+  // double click: toggleClass mood
+  $screen.on("dblclick", function () {
+    $orb.toggleClass("is-ghost"); // toggleClass
+  });
+
+  // hover: border tint + spark
+  $screen.hover(
+    () => {
+      $ambient.css("opacity", 1);
+      makeSpark($ambient, { colors: ["rgba(45,212,191,.20)", "rgba(124,92,255,.18)"] });
+    },
+    () => {
+      $ambient.css("opacity", 0.98);
+    }
+  ); // hover
+
+  // scroll: subtle fade + hue drift
+  $(window).on("scroll", () => {
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+    const p = clamp01((window.scrollY || doc.scrollTop || 0) / max);
+    $orb.stop(true).fadeTo(60, 0.45 + 0.55 * (1 - p)); // fade
+    $ambient.css("filter", `hue-rotate(${Math.floor(mode * 60 + p * 220)}deg) saturate(1.15) contrast(1.05)`);
+  }); // scroll
+
+  // before: first interaction leaves a tiny mark
+  window.setTimeout(() => {
+    $(".rail").before('<div class="scroll-meter" aria-hidden="true"></div>'); // before
+    mountScrollMeter();
+  }, 0);
+
+  setMode(1);
+}
+
 function galleryInteractions() {
   const $frame = $("#fade-frame");
   const $caption = $("#fade-caption");
@@ -278,6 +356,7 @@ $(function () {
 
   const page = $("body").attr("data-page");
   if (page === "home") homeInteractions();
+  if (page === "screen") screenInteractions();
   if (page === "fade") galleryInteractions();
   if (page === "animate") motionInteractions();
   if (page === "scroll") scrollInteractions();
