@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Click + Hover — Home</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="home">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>ClickAndHover</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html">home</a>
+          <a href="pages/fade.html">fade</a>
+          <a href="pages/animate.html">animate</a>
+          <a href="pages/scroll.html">scroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <h1 class="title">A tiny museum of micro‑interactions.</h1>
+          <p class="subtitle">
+            Hover, click, and scroll to remix the page. Each room uses jQuery events to change CSS in real time—abstract,
+            a little weird, and intentionally playful.
+          </p>
+          <div class="chip-row" aria-label="Methods used">
+            <span class="chip">hover</span>
+            <span class="chip">click</span>
+            <span class="chip">fade</span>
+            <span class="chip">animate</span>
+            <span class="chip">toggleClass</span>
+            <span class="chip">scroll</span>
+            <span class="chip">css</span>
+            <span class="chip">append / before</span>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <p class="hint">
+            Try this: hover the stage, then hit <strong>orbit</strong>. Click <strong>toggle aura</strong> to switch the orb’s
+            “mood.” Add sparks, or inject a banner above the hero.
+          </p>
+          <div class="btn-row" style="margin-top: 14px;">
+            <button class="btn primary" id="btn-animate" type="button">orbit</button>
+            <button class="btn" id="btn-fade" type="button">fade</button>
+            <button class="btn" id="btn-toggleclass" type="button">toggle aura</button>
+            <button class="btn" id="btn-append" type="button">append spark</button>
+            <button class="btn danger" id="btn-before" type="button">before() banner</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card stage col-12" id="home-stage">
+          <div class="stage-inner">
+            <p class="hint">
+              <strong>Stage:</strong> hover to tint the border; click the buttons above to animate/fade/toggle.
+            </p>
+            <div class="orb" id="home-orb" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="tile col-6">
+          <h3>Fade room</h3>
+          <p>A frame that dissolves and reappears—caption swaps mid‑fade.</p>
+          <div class="mini">
+            <span class="mini-pill">fadeIn / fadeOut</span>
+            <span class="mini-pill">hover</span>
+            <span class="mini-pill">append</span>
+          </div>
+        </div>
+
+        <div class="tile col-6">
+          <h3>Animate room</h3>
+          <p>Motion in steps, pulses, and an interval drift that keeps going.</p>
+          <div class="mini">
+            <span class="mini-pill">animate</span>
+            <span class="mini-pill">setInterval</span>
+            <span class="mini-pill">css</span>
+          </div>
+        </div>
+
+        <div class="tile col-12">
+          <h3>Scroll room</h3>
+          <p>Scroll becomes a dial: hue rotates, messages change, and crumbs accumulate.</p>
+          <div class="mini">
+            <span class="mini-pill">scroll</span>
+            <span class="mini-pill">css</span>
+            <span class="mini-pill">append</span>
+            <span class="mini-pill">fade</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Built for the “Click + Hover” exercise. Open the other pages from the nav to see different interactions.
+      </footer>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

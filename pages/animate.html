@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Click + Hover — Animate</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body data-page="animate">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>ClickAndHover</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="../index.html">home</a>
+          <a href="fade.html">fade</a>
+          <a href="animate.html">animate</a>
+          <a href="scroll.html">scroll</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="headline-row">
+        <h2>Animate: interval drift</h2>
+        <p class="small">animate, click, css, append (sparks)</p>
+      </div>
+
+      <section class="grid">
+        <div class="card stage col-12" id="motion-stage" style="min-height: 360px;">
+          <div class="stage-inner">
+            <p class="hint">
+              Move your mouse to bend the background highlight. Click the buttons to step/pulse, or start an interval drift.
+            </p>
+            <div class="orb" id="motion-orb" style="top:110px;" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="card col-12">
+          <div class="card-pad">
+            <div class="btn-row">
+              <button class="btn primary" id="btn-step" type="button">step</button>
+              <button class="btn" id="btn-pulse" type="button">pulse</button>
+              <button class="btn" id="btn-interval" type="button">interval drift</button>
+              <button class="btn danger" id="btn-stop" type="button">stop</button>
+            </div>
+            <p class="hint" style="margin-top: 10px;">
+              The interval mode uses <code>setInterval</code> to trigger <code>animate()</code> repeatedly (motion in intervals).
+            </p>
+          </div>
+        </div>
+
+        <div class="tile col-12">
+          <h3>Prompt</h3>
+          <p>
+            Start <strong>interval drift</strong>, then pulse a few times. When it feels chaotic enough, hit <strong>stop</strong>.
+          </p>
+        </div>
+      </section>
+
+      <footer class="footer">Tip: sparks are appended into the stage while drifting.</footer>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>
